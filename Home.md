@@ -12,7 +12,6 @@
 ## 구현
 #크롤링
     f=copen('naverReviewId.txt','r','utf-8')
-
 result={}
 count=1
 for i in f.readlines():
@@ -26,19 +25,13 @@ for i in f.readlines():
     soup = BeautifulSoup(html.read(), 'html.parser')
     title = soup.find_all('td',class_='title')
     score = soup.find_all('td',class_='point')
-    
     for j in title:
         t.append(j.find(class_='movie').getText().replace('\r\n',''))
-
     for j in score:
         temp[t[index]]=j.getText()
         index+=1
-
     result[i]=temp
-
 print result
-
 with open('reviewData.txt','wb') as p:
-    pickle.dump(result,p)
-        
+    pickle.dump(result,p)       
 f.close()
