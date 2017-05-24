@@ -10,7 +10,7 @@
 * pickle
 * numpy
 ## 구현
-#크롤링
+###크롤링
     f=copen('naverReviewId.txt','r','utf-8')
 result={}
 count=1
