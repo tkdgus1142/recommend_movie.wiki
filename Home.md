@@ -11,6 +11,7 @@
 * numpy
 ## 구현
 ###크롤링
+bs4의 BeautifulSoup를 이용
     f=copen('naverReviewId.txt','r','utf-8')
 result={}
 count=1
