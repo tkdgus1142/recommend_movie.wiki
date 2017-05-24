@@ -12,7 +12,7 @@
 ## 구현
 크롤링
 * bs4의 BeautifulSoup를 이용
-
+    -크롤링 코드-
     f=copen('naverReviewId.txt','r','utf-8')
     result={}
     count=1
@@ -36,5 +36,5 @@
         result[i]=temp
     print result
     with open('reviewData.txt','wb') as p:
-        pickle.dump(result,p)       
-    f.close()
+        pickle.dump(result,p)
+            f.close()
