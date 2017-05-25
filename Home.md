@@ -45,5 +45,5 @@
                     search.score_list.append(b)
 코사인 유사도 계산
 
-##참고문서
+## 참고문서
 [Jump to python] (https://wikidocs.net/book/1)
