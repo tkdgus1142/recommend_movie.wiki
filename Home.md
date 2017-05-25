@@ -11,30 +11,38 @@
 * numpy
 ## 구현
 크롤링
-* bs4의 BeautifulSoup를 이용
-    -크롤링 코드-
+
+    #네이버id리스트 파일 오픈
     f=copen('naverReviewId.txt','r','utf-8')
-    result={}
-    count=1
-    for i in f.readlines():
-        temp={}
-        t=[]
-        index=0
-        count+=1
-        if count%50==0:
-            print count
+    #네이버 영화 사이트에서 제목 평점 수집
         html = urllib2.urlopen('http://movie.naver.com/movie/point/af/list.nhn?
     st=nickname&sword='+i.replace('\n','')+'&target=after')
         soup = BeautifulSoup(html.read(), 'html.parser')
         title = soup.find_all('td',class_='title')
         score = soup.find_all('td',class_='point')
-        for j in title:
-            t.append(j.find(class_='movie').getText().replace('\r\n',''))
-        for j in score:
-            temp[t[index]]=j.getText()
-            index+=1
-        result[i]=temp
-    print result
+    #결과저장
     with open('reviewData.txt','wb') as p:
         pickle.dump(result,p)
             f.close()
+
+영화추천
+
+    #사용자 데이터 입력
+    num=raw_input("몇개의 영화를 입력하시겠습니까?\n")
+        for i in range(0,int(num)):
+            mName = raw_input("Name: ")
+            mScore = raw_input("Score : ")
+            name.append(unicode(mName, 'utf-8'))
+            score.append(unicode(mScore))
+    #크롤링한 데이터를 가져와 사용자 데이터와 매칭
+    f = open('reviewData.txt', 'rb')
+        a = pickle.load(f) #저장된 데이터
+        mName = search.name
+        for key, value in a.items():
+                b = value
+            for i in b.keys():
+                if i in mName:
+                    search.score_list.append(b)
+코사인 유사도 계산
+##참고문서
+[Jump to python] (https://wikidocs.net/book/1)
